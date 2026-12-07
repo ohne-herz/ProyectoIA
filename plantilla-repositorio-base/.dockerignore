@@ -1,0 +1,23 @@
+# Secretos y control de versiones: nunca entran al contexto de construcción
+.env
+.env.*
+!.env.example
+.git
+# Entornos virtuales y compilados
+venv
+.venv
+entornoVirtual
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+# Material que no necesita la imagen
+tests
+docs
+logs
+indice_gate2*
+api
+interfaz
+*.zip
+src/chroma_db
+src/vectorstore_ejemplo

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente de contact center</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1f2933; }
+  h1 { font-size: 1.4rem; }
+  section { border: 1px solid #d5dbe1; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: .5rem; font: inherit; }
+  button { margin-top: .5rem; padding: .45rem 1rem; font: inherit; cursor: pointer; }
+  pre { background: #f4f6f8; padding: .75rem; border-radius: 6px; white-space: pre-wrap; word-break: break-word; }
+  #estado.ok { color: #1a7f37; } #estado.error { color: #b42318; }
+</style>
+</head>
+<body>
+<h1>Asistente para ejecutivos de contact center</h1>
+<p>Estado de la API: <strong id="estado">comprobando…</strong> <small>(datos simulados)</small></p>
+
+<section>
+  <h2>Preguntar al asistente</h2>
+  <textarea id="pregunta" rows="3">¿Qué le respondo al cliente del caso CAS-1043?</textarea>
+  <button id="preguntar">Preguntar</button>
+</section>
+
+<section>
+  <h2>Casos de un cliente</h2>
+  <input id="rut" value="12.345.678-9" aria-label="RUT">
+  <button id="buscar">Buscar casos</button>
+</section>
+
+<pre id="salida">La respuesta aparecerá aquí.</pre>
+
+<script>
+  const salida = document.getElementById("salida");
+  async function llamar(ruta, opciones) {
+    salida.textContent = "Consultando…";
+    try {
+      const r = await fetch("/api" + ruta, opciones);
+      const texto = await r.text();
+      let cuerpo = texto;
+      try { cuerpo = JSON.stringify(JSON.parse(texto), null, 2); } catch (e) {}
+      salida.textContent = "HTTP " + r.status + "\n" + cuerpo;
+    } catch (e) {
+      salida.textContent = "No se pudo contactar a la interfaz: " + e;
+    }
+  }
+  document.getElementById("preguntar").onclick = () => llamar("/mensajes", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({pregunta: document.getElementById("pregunta").value}),
+  });
+  document.getElementById("buscar").onclick = () =>
+    llamar("/clientes/" + encodeURIComponent(document.getElementById("rut").value) + "/casos");
+  fetch("/api/salud").then(r => r.json()).then(d => {
+    const e = document.getElementById("estado");
+    e.textContent = d.estado === "ok" ? `ok (modo ${d.modo}, entorno ${d.entorno})` : (d.mensaje || "sin respuesta");
+    e.className = d.estado === "ok" ? "ok" : "error";
+  }).catch(() => { const e = document.getElementById("estado"); e.textContent = "sin respuesta"; e.className = "error"; });
+</script>
+</body>
+</html>

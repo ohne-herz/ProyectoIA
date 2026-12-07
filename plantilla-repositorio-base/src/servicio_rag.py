@@ -305,7 +305,7 @@ def formatear_crm(caso: dict | None) -> str:
         return "Sin caso identificado en la pregunta."
     if not caso["encontrado"]:
         return f"El caso {caso['caso_id']} no existe en el CRM."
-    excluir = {"encontrado", "cliente", "ajuste"}  # minimizacion: el modelo no necesita el nombre
+    excluir = {"encontrado", "cliente", "rut", "ajuste"}  # minimizacion: el modelo no necesita nombre ni RUT
     lineas = " | ".join(f"{k}: {v}" for k, v in caso.items() if k not in excluir)
     a = caso["ajuste"]
     if a["procede"]:

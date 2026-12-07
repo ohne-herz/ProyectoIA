@@ -1,0 +1,36 @@
+# Composición del asistente de contact center (Bloque 38). Procedimiento en README.md.
+# Variables solo como ${VAR:-valor}: compose las toma del entorno del proceso o del .env
+# de esta carpeta, que no se sube al repositorio. GEMINI_API_KEY no tiene valor escrito.
+name: asistente-contact-center
+
+services:
+  api:
+    build: .
+    image: asistente-contact-center-api:0.3.0
+    environment:
+      SERVICIO_MODO: ${SERVICIO_MODO:-simulado}
+      ENTORNO: ${ENTORNO:-desarrollo}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      TARIFA_ENTRADA_X1M: ${TARIFA_ENTRADA_X1M:-0.25}
+      TARIFA_SALIDA_X1M: ${TARIFA_SALIDA_X1M:-1.50}
+    ports:
+      - "8000:8000"
+    volumes:
+      - indice:/app/indice_gate2_simulado   # índice simulado: se crea una vez y se reutiliza
+      - logs:/app/logs                      # servicio_rag.jsonl y consumo_llm.jsonl
+
+  interfaz:
+    build: ./interfaz
+    image: asistente-contact-center-interfaz:0.1.0
+    environment:
+      API_URL: ${API_URL:-http://api:8000}  # nombre del servicio en la red de compose, nunca localhost
+    ports:
+      - "8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  indice:
+  logs:

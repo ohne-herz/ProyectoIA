@@ -1,0 +1,9 @@
+PASA  ENT-1 composicion con 2+ servicios, sin latest y con depends_on -> 2 servicios {'api': 'asistente-contact-center-api:0.3.0', 'interfaz': 'asistente-contact-center-interfaz:0.1.0'}; depends_on en ['interfaz']
+PASA  ENT-2 README con las seis secciones -> las 6 secciones estan
+PASA  ENT-3 cada variable de .env.example explicada en el README -> 8 variables explicadas: GEMINI_API_KEY, SERVICIO_MODO, ENTORNO, GEMINI_MODEL, TARIFA_ENTRADA_X1M, TARIFA_SALIDA_X1M, RAG_LOGS_DIR, API_URL
+PASA  ENT-4 los archivos citados en el README existen -> 47 rutas citadas existen
+PASA  ENT-5 puertos documentados como 127.0.0.1:PUERTO -> documentados 127.0.0.1:8000, 127.0.0.1:8080
+N/A   ENT-6 verificacion cruzada -> docs/verificacion_cruzada.md: Estado: NO APLICA (indicacion docente)
+PASA  ENT-7 buscar_secretos.py pasa -> buscar_secretos.py: 5 de 5 comprobaciones cumplidas (imagen asistente-contact-center-api:0.3.0)
+
+6 de 6 comprobaciones cumplidas (1 no aplica)

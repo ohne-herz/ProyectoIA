@@ -1,0 +1,44 @@
+ M .env.example
+ M README.md
+ M api/esquemas.py
+ M api/main.py
+ M requirements.txt
+ M src/corpus/crm_simulado.json
+ M src/requirements.txt
+ M src/servicio_rag.py
+?? ../docs/
+?? ../plantilla-repositorio-base.zip
+?? .dockerignore
+?? Dockerfile
+?? api/.dockerignore
+?? api/Dockerfile
+?? api/cadena.py
+?? api/cliente_externo.py
+?? api/comandos-docker.txt
+?? api/compose.yml
+?? api/contratos.py
+?? api/diagnostico.py
+?? api/docs/
+?? api/ejecutar_escenarios.py
+?? api/errores.py
+?? api/escenarios.py
+?? api/interfaz/
+?? api/proyectoia_api_arquitectura_general.png
+?? api/proyectoia_cadena_rag_y_contratos.png
+?? api/requirements.txt
+?? buscar_secretos.py
+?? casos.py
+?? cliente_externo.py
+?? compose.yaml
+?? docs/evidencias/
+?? docs/registro_pruebas.md
+?? docs/verificacion_cruzada.md
+?? interfaz/
+?? registrar_pruebas.py
+?? servicio/
+?? tests/test_api.py
+?? tests/test_api_clase.py
+?? tests/test_configuracion.py
+?? verificar_entrega.py
+?? verificar_servicio.py
+?? verificar_stack.py

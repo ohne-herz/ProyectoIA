@@ -1,0 +1,3 @@
+NAME                                  IMAGE                                     COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+asistente-contact-center-api-1        asistente-contact-center-api:0.3.0        "uvicorn servicio.ma…"   api        12 seconds ago   Up 11 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+asistente-contact-center-interfaz-1   asistente-contact-center-interfaz:0.1.0   "uvicorn main:app --…"   interfaz   12 seconds ago   Up 6 seconds (healthy)    0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp

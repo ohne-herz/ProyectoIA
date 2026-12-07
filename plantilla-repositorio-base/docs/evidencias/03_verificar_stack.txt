@@ -1,0 +1,9 @@
+PASA  STK-1 configuracion de compose valida -> docker compose config --quiet sin errores
+PASA  STK-2 up --build --wait -> up --build --wait termino
+PASA  STK-3 servicios healthy -> api=healthy, interfaz=healthy
+PASA  STK-4 GET /salud de la API en modo simulado -> 200 {"estado":"ok","modo":"simulado","entorno":"desarrollo"}
+PASA  STK-5 la interfaz llega a la API por /api -> /salud 200 {"estado":"ok","api":"http://api:8000"} | /api/casos/CAS-1043 200
+PASA  STK-6 la tabla casos.py pasa contra la API -> 20 de 20 casos de casos.py
+PASA  STK-7 down sin restos -> 0 contenedores y 0 redes restantes (los volumenes con nombre se conservan a proposito)
+
+7 de 7 comprobaciones cumplidas

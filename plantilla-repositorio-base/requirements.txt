@@ -1,9 +1,15 @@
 # Dependencias directas del servicio RAG (Gate 2). Versiones probadas con Python 3.11-3.14.
 # El inventario completo del entorno (pip freeze) esta en src/requirements.txt.
+# Módulo 2: flujo RAG
 langchain-core==1.7.4
 langchain-chroma==1.1.0
 langchain-text-splitters==1.1.3
 langchain-google-genai==4.4.2
 langgraph==1.2.19
 python-dotenv==1.2.4
+# Bloques 35 y 36: servicio FastAPI y pruebas
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+httpx2==2.13.0
 pytest==9.2.0
